@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal-900: #121212;
+  --color-charcoal-800: #1e1e1e;
+  --color-charcoal-700: #2d2d2d;
+
+  --color-primary: #ef4444;
+  --color-accent: #f97316;
+  --color-gold: #d4af37;
+
+  --font-sans: Inter, sans-serif;
+  --font-serif: Playfair Display, serif;
+
+  --animate-fade-in: fadeIn 1s ease-out;
+  --animate-slide-up: slideUp 0.8s ease-out;
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    0% {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-charcoal-900 text-gray-100 font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+  }
+}
+
+.glass-nav {
+  @apply bg-charcoal-900/90 backdrop-blur-md border-b border-white/5;
+}
+
+.section-padding {
+  @apply py-20 px-4 md:px-8 lg:px-16;
+}
+
+.btn-primary {
+  @apply px-8 py-3 bg-gradient-to-r from-primary to-accent text-white font-semibold rounded-full hover:shadow-lg hover:shadow-primary/30 transition-all duration-300 transform hover:-translate-y-1;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-black/50;
+}
